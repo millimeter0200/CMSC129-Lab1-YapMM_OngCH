@@ -1,14 +1,25 @@
+require("dotenv").config();
 const mongoose = require("mongoose");
 
+const primaryConnection = mongoose.createConnection(process.env.MONGO_URI_PRIMARY);
+
 const TaskSchema = new mongoose.Schema({
-  course: { type: String, required: true },
-  taskTitle: { type: String, required: true },
-  type: { type: String },
-  dueDate: { type: Date },
-  priority: { type: String },
-  status: { type: String, default: "Pending" },
-  isDeleted: { type: Boolean, default: false },
-  createdAt: { type: Date, default: Date.now }
+  course: String,
+  taskTitle: String,
+  type: String,
+  priority: String,
+  status: {
+    type: String,
+    default: "Pending"
+  },
+  isDeleted: {
+    type: Boolean,
+    default: false
+  },
+  createdAt: {
+    type: Date,
+    default: Date.now
+  }
 });
 
-module.exports = mongoose.model("Task", TaskSchema);
+module.exports = primaryConnection.model("Task", TaskSchema, "tasks");

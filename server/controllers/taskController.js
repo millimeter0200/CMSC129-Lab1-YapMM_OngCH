@@ -1,14 +1,14 @@
 const Task = require("../models/Task");
+const BackupTask = require("../models/BackupTask");
 
 // CREATE
 exports.createTask = async (req, res) => {
   try {
-    const task = new Task(req.body);
-    await task.save();
-
+    const task = await Task.create(req.body);
+    await BackupTask.create(req.body);
     res.json(task);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    res.status(500).json(err);
   }
 };
 

@@ -1,6 +1,7 @@
+require("dotenv").config();
 const mongoose = require("mongoose");
 
-const connectPrimaryDB = async () => {
+async function connectDB() {
   try {
     await mongoose.connect(process.env.MONGO_URI_PRIMARY);
     console.log("Primary MongoDB Connected");
@@ -8,6 +9,6 @@ const connectPrimaryDB = async () => {
     console.error(error);
     process.exit(1);
   }
-};
+}
 
-module.exports = connectPrimaryDB;
+module.exports = connectDB;
