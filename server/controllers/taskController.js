@@ -61,3 +61,28 @@ exports.hardDelete = async (req, res) => {
     res.status(500).json(err);
   }
 };
+
+// GET ARCHIVED TASKS
+exports.getArchivedTasks = async (req, res) => {
+  try {
+    const tasks = await Task.find({ isDeleted: true });
+    res.json(tasks);
+  } catch (err) {
+    res.status(500).json(err);
+  }
+};
+
+// RESTORE TASK
+exports.restoreTask = async (req, res) => {
+  try {
+    const task = await Task.findByIdAndUpdate(
+      req.params.id,
+      { isDeleted: false },
+      { new: true }
+    );
+
+    res.json(task);
+  } catch (err) {
+    res.status(500).json(err);
+  }
+};
