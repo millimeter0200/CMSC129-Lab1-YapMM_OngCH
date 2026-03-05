@@ -23,14 +23,14 @@ function ArchiveList() {
   return (
     <div>
 
-      <h2>Archived Tasks</h2>
 
       {tasks.length === 0 && <p>No archived tasks</p>}
 
       {tasks.map(task => (
         <div
+          className="task-card"
           key={task._id}
-          style={{ border: "1px solid gray", margin: "10px", padding: "10px" }}
+        //   style={{ border: "1px solid gray", margin: "10px", padding: "10px" }}
         >
           <p><b>Course:</b> {task.course}</p>
           <p><b>Task:</b> {task.taskTitle}</p>

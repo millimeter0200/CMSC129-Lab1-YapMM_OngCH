@@ -1,26 +1,41 @@
 import TaskForm from "./components/TaskForm";
 import TaskList from "./components/TaskList";
 import ArchiveList from "./components/ArchiveList";
+import "./App.css";
 
-function App() {
+function App() {         
 
   const refresh = () => {
     window.location.reload();
   };
 
   return (
-    <div>
+    <div className="app">
 
-      <h1>Academic Task Manager</h1>
+      <h1 className="title">Academic Task Manager</h1>
 
-      <TaskForm refresh={refresh} />
+      <div className="form-area">
+        <TaskForm refresh={refresh} />
+      </div>
 
-      <TaskList />
+      <div className="lists">
 
-      <ArchiveList />
+        <div className="tasks">
+          <h2>Tasks</h2>
+          <TaskList />
+        </div>
+
+        <div className="archive">
+          <h2>Archived Tasks</h2>
+          <ArchiveList />
+        </div>
+
+      </div>
 
     </div>
   );
 }
+
+
 
 export default App;

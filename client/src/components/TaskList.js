@@ -50,73 +50,20 @@ function TaskList() {
   };
 
   return (
-    <div>
+    <div className="tasks-container">
 
-      <h2>Tasks</h2>
+      {tasks.map((task) => (
+        <div className="task-card" key={task._id}>
+            <p><strong>Course:</strong> {task.course}</p>
+            <p><strong>Task:</strong> {task.title}</p>
+            <p><strong>Type:</strong> {task.type}</p>
+            <p><strong>Priority:</strong> {task.priority}</p>
 
-      {tasks.map(task => (
-
-        <div key={task._id} style={{border:"1px solid gray", padding:"10px", margin:"10px"}}>
-
-          {editingId === task._id ? (
-
-            <>
-              <input
-                name="course"
-                value={editData.course}
-                onChange={handleChange}
-              />
-
-              <input
-                name="taskTitle"
-                value={editData.taskTitle}
-                onChange={handleChange}
-              />
-
-              <input
-                name="type"
-                value={editData.type}
-                onChange={handleChange}
-              />
-
-              <input
-                name="priority"
-                value={editData.priority}
-                onChange={handleChange}
-              />
-
-              <button onClick={() => saveEdit(task._id)}>
-                Save
-              </button>
-
-            </>
-
-          ) : (
-
-            <>
-              <p><b>Course:</b> {task.course}</p>
-              <p><b>Task:</b> {task.taskTitle}</p>
-              <p><b>Type:</b> {task.type}</p>
-              <p><b>Priority:</b> {task.priority}</p>
-
-              <button onClick={() => startEdit(task)}>
-                Edit
-              </button>
-
-              <button onClick={() => softDelete(task._id)}>
-                Archive
-              </button>
-
-              <button onClick={() => hardDelete(task._id)}>
-                Delete
-              </button>
-            </>
-
-          )}
-
+            <button onClick={() => startEdit(task)}>Edit</button>
+            <button onClick={() => softDelete(task._id)}>Archive</button>
+            <button onClick={() => hardDelete(task._id)}>Delete</button>
         </div>
-
-      ))}
+        ))}
 
     </div>
   );
