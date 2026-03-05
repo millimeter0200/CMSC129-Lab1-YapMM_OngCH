@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { restoreTask } from "../services/taskService";
 
-function ArchiveList() {
+function ArchiveList({ refreshKey, refresh }) {
 
   const [tasks, setTasks] = useState([]);
 
@@ -13,29 +13,28 @@ function ArchiveList() {
 
   useEffect(() => {
     loadArchivedTasks();
-  }, []);
+  }, [refreshKey]);
 
   const restore = async (id) => {
     await restoreTask(id);
     window.location.reload();
+    refresh()
   };
 
   return (
-    <div>
+    <div className="section">
 
-      <h2>Archived Tasks</h2>
+      <h2 className="section-title">Archived Tasks</h2>
 
-      {tasks.length === 0 && <p>No archived tasks</p>}
+      {tasks.length === 0 && <p className="empty-text">No archived tasks</p>}
 
       {tasks.map(task => (
         <div
-          key={task._id}
-          style={{ border: "1px solid gray", margin: "10px", padding: "10px" }}
-        >
-          <p><b>Course:</b> {task.course}</p>
-          <p><b>Task:</b> {task.taskTitle}</p>
+          key={task._id}  className="card">
+          <p><strong>Course:</strong> {task.course}</p>
+          <p><strong>Task:</strong> {task.taskTitle}</p>
 
-          <button onClick={() => restore(task._id)}>
+          <button className="btn" onClick={() => restore(task._id)}>
             Restore
           </button>
 

@@ -6,7 +6,7 @@ import {
   updateTask
 } from "../services/taskService";
 
-function TaskList() {
+function TaskList({ refreshKey, refresh }) {
 
   const [tasks, setTasks] = useState([]);
   const [editingId, setEditingId] = useState(null);
@@ -19,16 +19,16 @@ function TaskList() {
 
   useEffect(() => {
     loadTasks();
-  }, []);
+  }, [refreshKey]);
 
   const softDelete = async (id) => {
     await softDeleteTask(id);
-    window.location.reload();
+     refresh();
   };
 
   const hardDelete = async (id) => {
     await hardDeleteTask(id);
-    window.location.reload();
+     refresh();
   };
 
   const startEdit = (task) => {
@@ -46,17 +46,19 @@ function TaskList() {
   const saveEdit = async (id) => {
     await updateTask(id, editData);
     setEditingId(null);
-    window.location.reload();
+     refresh();
   };
 
   return (
-    <div>
+    <div className="section">
 
-      <h2>Tasks</h2>
+      <h2 className="section-title"> Tasks</h2>
+
+      {tasks.length === 0 && <p className="empty-text">No tasks available.</p>}
 
       {tasks.map(task => (
 
-        <div key={task._id} style={{border:"1px solid gray", padding:"10px", margin:"10px"}}>
+        <div key={task._id} className="card">
 
           {editingId === task._id ? (
 
@@ -85,7 +87,7 @@ function TaskList() {
                 onChange={handleChange}
               />
 
-              <button onClick={() => saveEdit(task._id)}>
+              <button className="btn" onClick={() => saveEdit(task._id)}>
                 Save
               </button>
 
@@ -94,22 +96,17 @@ function TaskList() {
           ) : (
 
             <>
-              <p><b>Course:</b> {task.course}</p>
-              <p><b>Task:</b> {task.taskTitle}</p>
-              <p><b>Type:</b> {task.type}</p>
-              <p><b>Priority:</b> {task.priority}</p>
+              <p><strong>Course:</strong> {task.course}</p>
+              <p><strong>Task:</strong> {task.taskTitle}</p>
+              <p><strong>Type:</strong> {task.type}</p>
+              <p><strong>Priority:</strong> {task.priority}</p>
 
-              <button onClick={() => startEdit(task)}>
-                Edit
-              </button>
+              <div className="button-group">
+              <button className="btn" onClick={() => startEdit(task)}>Edit</button>
+              <button className="btn" onClick={() => softDelete(task._id)}>Archive</button>
+              <button className="btn-outline" onClick={() => hardDelete(task._id)}>Delete</button>
+              </div>
 
-              <button onClick={() => softDelete(task._id)}>
-                Archive
-              </button>
-
-              <button onClick={() => hardDelete(task._id)}>
-                Delete
-              </button>
             </>
 
           )}

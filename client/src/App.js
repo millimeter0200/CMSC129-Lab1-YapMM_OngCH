@@ -1,23 +1,29 @@
+import { useState } from "react";
 import TaskForm from "./components/TaskForm";
 import TaskList from "./components/TaskList";
 import ArchiveList from "./components/ArchiveList";
+import "./index.css";
+
 
 function App() {
+   const [refreshKey, setRefreshKey] = useState(0);
+
 
   const refresh = () => {
-    window.location.reload();
+     setRefreshKey(oldKey => oldKey + 1);
   };
 
   return (
-    <div>
+    <div className="container">
 
-      <h1>Academic Task Manager</h1>
+
+      <h1 className="main-title">Academic Task Manager</h1>
 
       <TaskForm refresh={refresh} />
 
-      <TaskList />
+      <TaskList refreshKey={refreshKey} refresh={refresh}/>
 
-      <ArchiveList />
+      <ArchiveList refreshKey={refreshKey} refresh={refresh}/>
 
     </div>
   );
